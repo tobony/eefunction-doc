@@ -5,6 +5,28 @@ description: Product and documentation changes for eeFunction.
 
 This page records notable eeFunction product and documentation changes. Function availability can vary by edition and Excel platform; verify current support in the relevant reference page.
 
+## 2026-12 — Seawater function corrections
+
+### Fixed
+
+- `=ee.SEAWTR_SPCHEAT()` returned an incorrect specific heat at every condition. It now returns the correct value.
+- `=ee.SEAWTR_PRANDTL()` and `=ee.SEAWTR_DIFFUSIVITY()` use specific heat and were incorrect for the same reason. Both are corrected.
+- `=ee.SEAWTR_FLOWEXERGY()` always returned an error. It now calculates.
+
+Results from these four functions change after this update. Please re-check workbooks that use them, in particular heat duty, heat exchanger sizing and heat transfer coefficients based on seawater specific heat or Prandtl number. Function names and arguments are unchanged, and the other seawater functions (density, enthalpy, entropy, viscosity, thermal conductivity, vapor pressure and others) return the same values as before.
+
+| Condition (1.01325 bar.a) | Function | Before | After |
+| --- | --- | --- | --- |
+| 25 °C, 35 g/kg | `SEAWTR_SPCHEAT` [kJ/kg·K] | 2.761 | 4.001 |
+| 25 °C, 35 g/kg | `SEAWTR_PRANDTL` | 4.349 | 6.302 |
+| 25 °C, 35 g/kg | `SEAWTR_DIFFUSIVITY` [m²/s] | 2.154e-7 | 1.486e-7 |
+| 60 °C, 35 g/kg | `SEAWTR_SPCHEAT` [kJ/kg·K] | 3.151 | 4.014 |
+| 25 °C, 0 g/kg | `SEAWTR_SPCHEAT` [kJ/kg·K] | 5.161 | 4.186 |
+
+To confirm that you have the corrected version, `=ee.A_VERSION_EEFUNCTION()` returns `publish on 2026-12-11` or later. If it shows an earlier date, reload the add-in or clear the Office add-in cache.
+
+We apologize for the error. Questions: dev@brbrsoft.com
+
 ## 2026-08 — Documentation refresh
 
 ### Changed
