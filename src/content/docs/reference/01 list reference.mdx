@@ -13,3 +13,13 @@ The main list currently in use is as follows.
 - <a href="https://github.com/psychrometrics/psychrolib" target="_blank" rel="noopener noreferrer">psychrolib</a> by psychrometrics
 - <a href="https://github.com/dvd101x/web-thermodynamics" target="_blank" rel="noopener noreferrer">web-thermodynamics</a> by dvd101x
 - <a href="http://www.coolprop.org/" target="_blank" rel="noopener noreferrer">CoolProp.org</a>
+
+## Darcy friction factor
+
+`=ee.FRICTIONFACTOR(diameter_mm,roughness_mm,Re)` returns the dimensionless **Darcy**, not Fanning, friction factor. Diameter must be positive, roughness non-negative and Reynolds number positive; all inputs must be finite.
+
+- `0 < Re < 2300`: laminar `64/Re`.
+- `2300 <= Re < 4000`: transition flow is not represented by one value; `#NUM!` includes an explanation.
+- `Re >= 4000`: existing turbulent Colebrook calculation.
+
+Both length inputs use mm. For example, `=ee.FRICTIONFACTOR(100,0.05,1000)` returns `0.064`.

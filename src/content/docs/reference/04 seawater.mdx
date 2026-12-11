@@ -10,9 +10,10 @@ Seawater is a seawater property calculation function developed by MIT.
 It uses temperature, pressure, and salinity as input parameters to provide various property values.
 
 **Operating Ranges**
-- Temperature: 0 to 180°C
-- Pressure: 0 to 120 bar.a
-- Salinity: 0 to 120 g/kg
+- Temperature: function-dependent. Density, volume, specific heat, conductivity, viscosity, vapor pressure, diffusivity, expansivity, compressibility, kinematic viscosity and Prandtl number accept 0 to 180°C; enthalpy, entropy, Gibbs energy and internal energy 10 to 120°C; osmotic coefficient and pressure 0 to 120°C; surface tension 0 to 100°C; chemical potentials and flow exergy 10 to 80°C; boiling-point elevation and latent heat 0 to 200°C. Nested calculations can impose additional limits.
+- Pressure: for pressure-dependent properties, from the vapor pressure up to 120 bar.a. Chemical potentials have narrower temperature and salinity limits above the reference pressure (10 to 40°C and up to 42 g/kg).
+- Salinity: usually 0 to 120 g/kg; limits differ by function. Chemical potential of salt requires at least 0.1 g/kg.
+- Inputs outside a function's valid range return an error.
 
 **Seawater function UNIT**
 
@@ -22,6 +23,5 @@ import TableSeawater from './TableSeawater.astro';
 
 _**Notes**_
 - All functions accept temperature in Celsius, pressure in bar absolute, and salinity in grams per kilogram
-- Reference states (T0, S0, P0) are required for flow exergy calculations
+- Excel metadata requires all six arguments for flow exergy. To use the default reference state (25°C, 35 g/kg, 1.01325 bar.a), supply 0 for T0, S0 and P0: `=ee.SEAWTR_FLOWEXERGY(60,35,60,0,0,0)`. Do not rely on omitting these arguments.
 - Functions are based on the MIT seawater thermodynamic property library
-- Properties are calculated using the IAPWS Industrial Formulation
