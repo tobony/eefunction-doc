@@ -13,3 +13,13 @@ eeFunction에서 참고하거나 사용하는 모듈과 각 모듈의 상세정�
 - [psychrolib](https://github.com/psychrometrics/psychrolib) by psychrometrics
 - [web-thermodynamics](https://github.com/dvd101x/web-thermodynamics) by dvd101x
 - [CoolProp.org](http://www.coolprop.org/)
+
+## Darcy 마찰계수
+
+`=ee.FRICTIONFACTOR(직경_mm,거칠기_mm,Re)`는 무차원 **Darcy** 마찰계수이며 Fanning 계수가 아닙니다. 직경은 양수, 거칠기는 0 이상, Reynolds 수는 양수이고 모든 입력은 유한해야 합니다.
+
+- `0 < Re < 2300`: 층류 `64/Re`.
+- `2300 <= Re < 4000`: 전이 영역의 단일 확정값을 내지 않고 설명과 함께 `#NUM!`를 반환합니다.
+- `Re >= 4000`: 기존 난류 Colebrook 계산.
+
+길이 입력 두 개의 단위는 mm입니다. 예: `=ee.FRICTIONFACTOR(100,0.05,1000)`의 결과는 `0.064`입니다.

@@ -23,3 +23,10 @@ _**Vapor volume fraction** Observe that Vapor volume fraction is very sensitive.
 _**Thermal Conductivity** Revised release on the IAPS Formulation 1985 for the Thermal Conductivity of ordinary water substance (IAPWS 1998)_
 
 _**Dynamic Viscosity** Viscosity is not part of IAPWS Steam IF97. Equations from "Revised Release on the IAPWS Formulation 1985 for the Viscosity of Ordinary Water Substance", 2003 are used. Viscosity in the mixed region (4) is interpolated according to the density. This is not true since it will be two fases._
+
+## Argument and phase clarification
+
+- `ee.STEAMS_PT` takes pressure in bar(a) and **temperature in °C**; its second argument is not enthalpy.
+- `ee.STEAMTCL_P` and `ee.STEAMTCL_T` return saturated **liquid** conductivity.
+- `ee.STEAMTCV_P` and `ee.STEAMTCV_T` return saturated **vapor** conductivity.
+- These description corrections do not change the calculations or argument order.

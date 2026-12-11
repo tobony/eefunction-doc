@@ -20,15 +20,14 @@ import TableGas from './TableGas.astro';
 <TableGas />
 
 **Fluid Name Format**
-- The fluid name should be provided as a string specifying the gas mixture composition
-- Example format: "CH4:0.94,C2H6:0.05,CO2:0.01" represents a mixture of:
-  - 94% Methane (CH4)
-  - 5% Ethane (C2H6)
-  - 1% Carbon Dioxide (CO2)
-- Components must sum to 1.0 (100%)
-- Supported components include: CH4 (Methane), C2H6 (Ethane), C3H8 (Propane), N2 (Nitrogen), CO2 (Carbon Dioxide), and others per GERG2008 standard
+- Use names and bracketed fractions separated by `&`, for example `methane[0.94]&ethane[0.05]&co2[0.01]`.
+- Fractions must sum to 1.0. Without a suffix they are **mole fractions**.
+- Add ` mass` for **mass fractions**, for example `methane[0.8]&nitrogen[0.2] mass`. The calculation converts them using its engine's component molar masses.
+- Common supported aliases include `c1`, `c2` and `n2`. Do not use the old colon/comma example format.
+- `=ee.FLUIDSTRING(A2:A3,B2:B3,"mass")` builds a mass-composition string. Omit the third argument for molar composition.
+- `GASPROPS_PT` and `GASPROPS_PT_BATCH` use the same composition basis as scalar gas functions.
 
-**Notes**
-- Temperature is optional parameter for `LHV` and `HHV` calculations
-- Temperature defaults to 25°C if not provided for `LHV` and `HHV`
-- Temperature must be provided for all other functions
+**Heating Value Notes**
+- `GASLHVmass` and `GASHHVmass` return kJ/kg. Both support molar and trailing-` mass` compositions.
+- Heating values use the engine's 25°C reference data. The optional temperature argument is retained for compatibility and currently does not alter the result.
+- Temperature is required for the other gas property functions.

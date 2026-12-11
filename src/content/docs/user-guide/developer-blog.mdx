@@ -5,6 +5,26 @@ description: Product and documentation changes for eeFunction.
 
 This page records notable eeFunction product and documentation changes. Function availability can vary by edition and Excel platform; verify current support in the relevant reference page.
 
+## 2026-12-12 - Free unit and composition corrections
+
+### Fixed
+
+- `ee.SEAWTR_ISOTHCOMP` now converts 1/MPa to 1/bar by dividing by 10. The previous conversion returned a value 100 times too large.
+- Gas property, row/batch and heating-value functions now interpret the trailing ` mass` marker as mass fractions and convert them to mole fractions. Existing molar-composition results are unchanged.
+- `ee.FRICTIONFACTOR` now returns the Darcy factor `64/Re` for `0 < Re < 2300`. It returns `#NUM!` with an explanation for transition flow `2300 <= Re < 4000`. For `Re >= 4000`, the existing Colebrook calculation is unchanged. Invalid geometry or non-finite inputs also return `#NUM!`.
+- `ee.FLUIDSTRING` safely defaults to molar composition when its third argument is omitted, empty or null.
+- Corrected the temperature argument description for `STEAMS_PT` and the liquid/vapor descriptions of `STEAMTCL_P/T` and `STEAMTCV_P/T`. Their calculations are unchanged.
+- Corrected seawater ranges, the `SEAWTR_KVISCOSITY` name and flow-exergy default-state instructions. Excel requires six flow-exergy arguments; use `=ee.SEAWTR_FLOWEXERGY(60,35,60,0,0,0)` for the default reference state.
+
+| Example | Before | After |
+| --- | --- | --- |
+| `SEAWTR_ISOTHCOMP(25,35,1.01325)` [1/bar] | 4.1788e-3 | 4.1788e-5 |
+| `FRICTIONFACTOR(100,0.05,100)` [Darcy factor] | 0.169447 | 0.64 |
+
+Please re-check workbooks using seawater compressibility, gas mass compositions, or laminar/transition friction factors. Public function names and argument order remain unchanged. To identify this update, `=ee.A_VERSION_EEFUNCTION()` returns `publish on 2026-12-12` or later. Reload the add-in if an earlier date remains cached.
+
+Questions: dev@brbrsoft.com
+
 ## 2026-12 — Seawater function corrections
 
 ### Fixed

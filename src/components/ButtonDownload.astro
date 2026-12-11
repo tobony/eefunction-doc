@@ -23,7 +23,7 @@
     });
   });
 
-  function downloadRawFile(url) {
+  function downloadRawFile(url: string) {
     fetch(url)
       .then((response) => response.blob())
       .then((blob) => {
@@ -43,9 +43,9 @@
       });
   }
 
-  function getFileNameFromUrl(url) {
+  function getFileNameFromUrl(url: string) {
     // Extract the file name from the URL
     const parts = url.split("/");
-    return parts[parts.length - 1];
+    return parts[parts.length - 1] || "manifest.xml";
   }
 </script>

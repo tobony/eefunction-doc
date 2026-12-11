@@ -23,3 +23,10 @@ _**Vapor volume fraction** Observe that Vapor volume fraction is very sensitive.
 _**Thermal Conductivity** Revised release on the IAPS Formulation 1985 for the Thermal Conductivity of ordinary water substance (IAPWS 1998)_
 
 _**Dynamic Viscosity** Viscosity is not part of IAPWS Steam IF97. Equations from "Revised Release on the IAPWS Formulation 1985 for the Viscosity of Ordinary Water Substance", 2003 are used. Viscosity in the mixed region (4) is interpolated according to the density. This is not true since it will be two fases._
+
+## 인수와 상 구분
+
+- `ee.STEAMS_PT`의 인수는 압력 bar(a)와 **온도 °C**이며 두 번째 인수는 엔탈피가 아닙니다.
+- `ee.STEAMTCL_P`·`ee.STEAMTCL_T`는 포화 **액체** 열전도도입니다.
+- `ee.STEAMTCV_P`·`ee.STEAMTCV_T`는 포화 **증기** 열전도도입니다.
+- 설명만 수정되며 계산식과 인수 순서는 그대로입니다.
